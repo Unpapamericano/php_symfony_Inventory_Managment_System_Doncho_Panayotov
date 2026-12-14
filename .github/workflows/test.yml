@@ -1,0 +1,11 @@
+name: Inventory domain checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  domain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: php tests/domain_smoke.php
+      - run: php tests/reconciliation.php
